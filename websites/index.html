@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Template – Mobile-First Proof of Concept</title>
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #55636f;
+  --line: #d9dfe5;
+  --accent: #1f6f8b;
+  --accent-ink: #ffffff;
+  --mark: #e4b24a;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101820; --surface: #182430; --ink: #e8edf1; --muted: #9aa8b4;
+    --line: #2a3a48; --accent: #5bb4d1; --accent-ink: #0b141b; --mark: #e4b24a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101820; --surface: #182430; --ink: #e8edf1; --muted: #9aa8b4;
+  --line: #2a3a48; --accent: #5bb4d1; --accent-ink: #0b141b; --mark: #e4b24a;
+  color-scheme: dark;
+}
+
+/* ---------- Base (mobile first) ---------- */
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+img, svg { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 7vw + .5rem, 3.75rem); }
+h2 { font-size: clamp(1.5rem, 3vw + 1rem, 2.25rem); }
+h3 { font-size: 1.125rem; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+/* Fluid container: percentage width with a cap */
+.wrap { width: 92%; max-width: 72rem; margin-inline: auto; }
+section { padding-block: 3rem; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; padding-block: .75rem; }
+.brand { font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; }
+.menu-btn {
+  font: inherit; color: var(--ink); background: none;
+  border: 1px solid var(--line); border-radius: .5rem;
+  padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer;
+}
+.nav { display: none; width: 100%; padding-bottom: .75rem; }
+.nav.open { display: block; }
+.nav ul { list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: block; padding: .8rem 0; color: var(--ink);
+  text-decoration: none; border-top: 1px solid var(--line);
+}
+.bar { flex-wrap: wrap; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; min-height: 2.75rem; padding: .75rem 1.4rem;
+  border-radius: .5rem; font-weight: 600; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink);
+  border: 2px solid var(--accent);
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.actions { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.5rem; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 3.5rem 3rem; }
+.hero p.lead { font-size: 1.125rem; color: var(--muted); max-width: 38rem; }
+.hero .visual {
+  margin-top: 2rem; aspect-ratio: 4 / 3; border-radius: 1rem;
+  background:
+    linear-gradient(135deg, var(--accent) 0 50%, transparent 50%),
+    linear-gradient(var(--mark), var(--mark));
+  opacity: .9; display: grid; place-items: center;
+  color: var(--accent-ink); font-weight: 600;
+}
+
+/* ---------- Feature grid: 1 → 2 → 3 columns ---------- */
+.grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; }
+.card p { color: var(--muted); margin: 0; }
+
+/* ---------- Split section ---------- */
+.split { display: flex; flex-direction: column; gap: 1.5rem; }
+.split .col { flex: 1 1 100%; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1.5rem; }
+
+/* ---------- CTA + footer ---------- */
+.cta { background: var(--accent); color: var(--accent-ink); text-align: center; }
+.cta .btn { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+.site-footer { padding-block: 2rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-direction: column; gap: .5rem; }
+
+/* ---------- Tablet: 640px+ ---------- */
+@media (min-width: 40em) {
+  section { padding-block: 4rem; }
+  .actions { flex-direction: row; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .foot { flex-direction: row; justify-content: space-between; }
+}
+
+/* ---------- Desktop: 960px+ ---------- */
+@media (min-width: 60em) {
+  .menu-btn { display: none; }
+  .nav { display: block; width: auto; padding: 0; }
+  .nav ul { display: flex; gap: 1.75rem; }
+  .nav a { border: 0; padding: .5rem 0; }
+  .bar { flex-wrap: nowrap; }
+  .hero .wrap { display: grid; grid-template-columns: 55% 1fr; gap: 5%; align-items: center; }
+  .hero .visual { margin-top: 0; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .split { flex-direction: row; gap: 4%; align-items: stretch; }
+  .split .col { flex: 1 1 48%; }
+  section { padding-block: 5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .menu-btn { transition: transform .15s ease; }
+  .btn:active { transform: scale(.98); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Your Brand</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>A clear headline that says what you do</h1>
+        <p class="lead">One or two sentences that explain your business to a first-time visitor.</p>
+        <div class="actions">
+          <a class="btn" href="contact.html">Get started</a>
+          <a class="btn ghost" href="#features">See features</a>
+        </div>
+      </div>
+      <div class="visual" role="img" aria-label="Placeholder for hero image">Hero image</div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p>Cards stack on phones, sit two across on tablets, and three across on desktops.</p>
+      <div class="grid">
+        <article class="card"><h3>Feature one</h3><p>Short description of the benefit this feature gives the visitor.</p></article>
+        <article class="card"><h3>Feature two</h3><p>Short description of the benefit this feature gives the visitor.</p></article>
+        <article class="card"><h3>Feature three</h3><p>Short description of the benefit this feature gives the visitor.</p></article>
+        <article class="card"><h3>Feature four</h3><p>Short description of the benefit this feature gives the visitor.</p></article>
+        <article class="card"><h3>Feature five</h3><p>Short description of the benefit this feature gives the visitor.</p></article>
+        <article class="card"><h3>Feature six</h3><p>Short description of the benefit this feature gives the visitor.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div class="col">
+        <h2>About this project</h2>
+        <p>Use this two-column block for longer text next to supporting content. It stacks on mobile and sits side by side.
+        </p>
+      </div>
+      <div class="col">
+        <div class="panel">
+          <h3>Supporting panel</h3>
+          <p>Add stats, a quote, a form, or an image here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>Ready to make your website mobile friendly?</h2>
+      <p>I would swap in your content, colors, and sections.</p>
+      <a class="btn" href="contact.html">Contact us</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© 2026 Your Brand</span>
+    <span>Mobile-first template</span>
+  </div>
+</footer>
+
+<script>
+  // Do not restore a previous/random scroll position when the page is opened or revisited.
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  // Remove an initial section/hash anchor so deep-link state cannot override the top position.
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
+  function goToPageTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }
+
+  // Run after all layout is ready, which is especially important on mobile.
+  window.addEventListener('DOMContentLoaded', goToPageTop);
+  window.addEventListener('load', goToPageTop);
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) goToPageTop();
+  });
+
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+  });
+</script>
+</body>
+</html>

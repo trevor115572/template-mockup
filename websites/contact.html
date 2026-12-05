@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Us – Your Brand</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #55636f;
+  --line: #d9dfe5;
+  --accent: #1f6f8b;
+  --accent-ink: #ffffff;
+  --mark: #e4b24a;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101820; --surface: #182430; --ink: #e8edf1; --muted: #9aa8b4;
+    --line: #2a3a48; --accent: #5bb4d1; --accent-ink: #0b141b; --mark: #e4b24a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101820; --surface: #182430; --ink: #e8edf1; --muted: #9aa8b4;
+  --line: #2a3a48; --accent: #5bb4d1; --accent-ink: #0b141b; --mark: #e4b24a;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 7vw + .5rem, 3.75rem); }
+h2 { font-size: clamp(1.5rem, 3vw + 1rem, 2.25rem); }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.wrap { width: 92%; max-width: 72rem; margin-inline: auto; }
+section { padding-block: 3rem; }
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: .75rem; }
+.brand { font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; }
+.menu-btn {
+  font: inherit; color: var(--ink); background: none;
+  border: 1px solid var(--line); border-radius: .5rem;
+  padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer;
+}
+.nav { display: none; width: 100%; padding-bottom: .75rem; }
+.nav.open { display: block; }
+.nav ul { list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: block; padding: .8rem 0; color: var(--ink);
+  text-decoration: none; border-top: 1px solid var(--line);
+}
+.btn {
+  display: inline-block; min-height: 2.75rem; padding: .75rem 1.4rem;
+  border-radius: .5rem; font-weight: 600; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink);
+  border: 2px solid var(--accent); font: inherit;
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.hero { padding-block: 3.5rem 3rem; }
+.hero p.lead { font-size: 1.125rem; color: var(--muted); max-width: 38rem; }
+.contact-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: .75rem; padding: 1.25rem;
+}
+.contact-details { color: var(--muted); }
+.contact-details a { color: var(--accent); }
+form { display: grid; gap: 1rem; }
+.field { display: grid; gap: .4rem; }
+label { font-weight: 600; }
+input, textarea, select {
+  width: 100%; border: 1px solid var(--line); border-radius: .5rem;
+  background: var(--surface); color: var(--ink); font: inherit;
+  padding: .75rem; min-height: 2.75rem;
+}
+textarea { min-height: 10rem; resize: vertical; }
+.form-status { margin: 0; color: var(--muted); }
+.site-footer { padding-block: 2rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 40em) {
+  section { padding-block: 4rem; }
+  .foot { flex-direction: row; justify-content: space-between; }
+  .contact-layout { grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); }
+  .panel { padding: 1.5rem; }
+}
+@media (min-width: 60em) {
+  .menu-btn { display: none; }
+  .nav { display: block; width: auto; padding: 0; }
+  .nav ul { display: flex; gap: 1.75rem; }
+  .nav a { border: 0; padding: .5rem 0; }
+  .bar { flex-wrap: nowrap; }
+  section { padding-block: 5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .menu-btn { transition: transform .15s ease; }
+  .btn:active { transform: scale(.98); }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Your Brand</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Contact us</h1>
+      <p class="lead">Tell us what you are looking for and we will get back to you.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap contact-layout">
+      <div class="panel">
+        <form id="contactForm">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option>General enquiry</option>
+              <option>Website project</option>
+              <option>Support</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="panel contact-details">
+        <h2>Get in touch</h2>
+        <p>Have a question or want to discuss a project? Send us a message.</p>
+        <p><strong>Email</strong><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© 2026 Your Brand</span>
+    <span>Mobile-first template</span>
+  </div>
+</footer>
+
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function goToPageTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }
+  window.addEventListener('DOMContentLoaded', goToPageTop);
+  window.addEventListener('load', goToPageTop);
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) goToPageTop();
+  });
+
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var data = new FormData(form);
+    var subject = encodeURIComponent(data.get('subject') + ' – message from ' + data.get('name'));
+    var body = encodeURIComponent(
+      'Name: ' + data.get('name') + '\n' +
+      'Email: ' + data.get('email') + '\n\n' +
+      data.get('message')
+    );
+    status.textContent = 'Opening your email app…';
+    window.location.href = 'mailto:hello@example.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
