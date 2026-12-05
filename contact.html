@@ -163,35 +163,37 @@ textarea { min-height: 10rem; resize: vertical; }
   </section>
 
   <section>
-    <div class="wrap contact-layout">
-      <div class="panel">
-        <h2>Send us a message</h2>
-        <p class="lead">Tell us what you are looking for and we will get back to you.</p>
-        <form id="contactForm">
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="subject">Subject</label>
-            <select id="subject" name="subject">
-              <option>General enquiry</option>
-              <option>Website project</option>
-              <option>Support</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-          </div>
-          <button class="btn" type="submit">Send message</button>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
+    <div class="wrap">
+      <h2>Send us a message</h2>
+      <div class="contact-layout">
+        <div class="panel">
+          <p class="lead">Tell us what you are looking for and we will get back to you.</p>
+          <form id="contactForm">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject">
+                <option>General enquiry</option>
+                <option>Website project</option>
+                <option>Support</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button class="btn" type="submit">Send message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
