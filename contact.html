@@ -75,6 +75,10 @@ section { padding-block: 3rem; }
 .hero { padding-block: 3.5rem 1rem; }
 .hero + section { padding-top: 1rem; }
 .hero p.lead { font-size: 1.125rem; color: var(--muted); max-width: 38rem; }
+.visit-section { padding-bottom: 0; }
+.contact-form-section { padding-top: 1.5rem; }
+.contact-form-section .wrap { display: grid; gap: 1.5rem; }
+.contact-form-section h2 { margin: 0; }
 .contact-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 .contact-info-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
 .contact-info-grid h3 { font-size: 1.125rem; }
@@ -138,7 +142,7 @@ textarea { min-height: 10rem; resize: vertical; }
     </div>
   </section>
 
-  <section aria-labelledby="visit-heading">
+  <section class="visit-section" aria-labelledby="visit-heading">
     <div class="wrap">
       <div class="panel">
         <h2 id="visit-heading">Visit or call us</h2>
@@ -162,7 +166,7 @@ textarea { min-height: 10rem; resize: vertical; }
     </div>
   </section>
 
-  <section>
+  <section class="contact-form-section">
     <div class="wrap">
       <h2>Send us a message</h2>
       <div class="contact-layout">
