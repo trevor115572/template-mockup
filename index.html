@@ -229,12 +229,8 @@ section { padding-block: 3rem; }
     history.scrollRestoration = 'manual';
   }
 
-  // Remove an initial section/hash anchor so deep-link state cannot override the top position.
-  if (window.location.hash) {
-    history.replaceState(null, '', window.location.pathname + window.location.search);
-  }
-
   function goToPageTop() {
+    if (window.location.hash) return;
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }
 
